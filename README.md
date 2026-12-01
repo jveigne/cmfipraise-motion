@@ -268,3 +268,29 @@ Même méthode que le chapitre 1, à partir de `docs/storyboard-finances-chNN.md
 - Contrôle : `node scripts/controler-finances.mjs N [--plans p3,p4] [--pas K]` (images fixes) et
   `CHAPITRES_FINANCES=<dossier des textes> node scripts/verifier-libelles-finances.mjs N`.
 - Défauts relevés à la relecture : `docs/defauts-finances.md`.
+
+## Vidéo « CMCI France » (Shephr, configuration par pays)
+
+Vidéo 16:9 (1920 × 1080, 30 i/s, 2 745 images = 91,5 s), en français, sans voix off et **sans aucun
+prix** : la présentation de la version CMCI France au pasteur (spec
+`cmfipraise-backend/docs/shephr/11_11_2026/01_Spec_Configuration_Pays.md` § 10, D-PAYS-15). Choix
+« France » au premier lancement et bascule aux couleurs du pays, accueil (logo, mot d'accueil,
+« propulsé par Shephr »), soirée de Paris ouverte à tous et « Je participe », inscrits et pointage côté
+organisateur, « Personnes à suivre » et relance WhatsApp, le reste de l'app aux couleurs du pays, offre
+Josué du dirigeant national (verrou neutre, sans prix).
+
+- `npm run render:cmci-france` : rendu MP4 dans `out/cmci-france-fr.mp4` (composition `CmciFranceFR`).
+- Prop `config` (défaut : `CONFIG_CMCI_FRANCE`, § 4.6 de la spec) : **toutes** les couleurs de la vidéo
+  en sont calculées par `src/cmci-france/palette.ts`, copie de la dérivation de l'app
+  (`shephr-app/mobile/theme/brandingPalette.ts` + `paletteFor`) ; nom affiché, mot d'accueil, lien du
+  site et logo aussi. Aucune couleur en dur dans les plans (seules exceptions, dans `palette.ts` : la
+  palette Shephr standard d'avant le choix du pays et la pastille blanche du logo).
+- Logo CMCI provisoire : `public/cmci-france/logo-cmci-provisoire.jpg` (JPEG à fond blanc), posé sur
+  une pastille blanche ronde comme `components/BrandLogo.tsx`.
+- Tout est dans `src/cmci-france/` : `config.ts`, `palette.ts`, `theme.tsx` (contexte : configuration
+  et palette en vigueur), `textes.ts` (libellés copiés de `mobile/utils/i18n/locales/fr.json`, panneaux),
+  `donnees.ts` (données fictives), `ui/` (briques de l'app, mise en page 16:9), `ecrans/` (écrans
+  reconstitués d'après `shephr-app/mobile` : `app/country.tsx`, `(auth)/login.tsx`, `(tabs)/home.tsx`,
+  `components/EventOpenView.tsx`, `app/events/[id].tsx`, `app/events/registrations.tsx`,
+  `app/follow-ups/*`, `components/StudyCityLock.tsx`…), `plans/Plans.tsx` (9 plans), `Video.tsx`.
+- Musique : « Dieu fait toutes choses nouvelles », départ à 4,5 s du fichier, fondu de sortie de 2,5 s.

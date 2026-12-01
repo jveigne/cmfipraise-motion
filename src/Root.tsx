@@ -11,6 +11,7 @@ import { DUREE_BERTOUA, VideoBertoua } from './bertoua/Video';
 import { DUREE_NEHEMIE, VideoNehemie } from './nehemie/Video';
 import { DUREE_CALEB, VideoCaleb } from './caleb/Video';
 import { DUREE_GRATUIT, VideoGratuit } from './gratuit/Video';
+import { CONFIG_CMCI_FRANCE, DUREE_CMCI_FRANCE, VideoCmciFrance } from './cmci-france/Video';
 import { DUREE_FINANCES_CH1, VideoFinancesCh1, VignetteFinancesCh1 } from './finances/Video';
 import { VIDEO_CH02 } from './finances/ch02/index';
 import { VIDEO_CH03 } from './finances/ch03/index';
@@ -55,6 +56,8 @@ export const Root: React.FC = () => (
     <Composition id="NehemieFR" component={VideoNehemie} durationInFrames={DUREE_NEHEMIE} fps={FPS} width={1080} height={1920} />
     <Composition id="CalebFR" component={VideoCaleb} durationInFrames={DUREE_CALEB} fps={FPS} width={1080} height={1920} />
     <Composition id="GratuitFR" component={VideoGratuit} durationInFrames={DUREE_GRATUIT} fps={FPS} width={1080} height={1920} />
+    {/* Configuration par pays (spec 11/11 § 10, D-PAYS-15) : 16:9, français, sans prix ; palette = prop `config`. */}
+    <Composition id="CmciFranceFR" component={VideoCmciFrance} durationInFrames={DUREE_CMCI_FRANCE} fps={FPS} width={1920} height={1080} defaultProps={{ config: CONFIG_CMCI_FRANCE }} />
     {/* Enseignements sur les finances, chapitre 1 : YouTube, 16:9, sans voix ni musique. */}
     <Composition id="FinancesCh1FR" component={VideoFinancesCh1} durationInFrames={DUREE_FINANCES_CH1} fps={FPS} width={1920} height={1080} />
     <Composition id="FinancesCh02FR" component={VIDEO_CH02.Composant} durationInFrames={VIDEO_CH02.duree} fps={FPS} width={1920} height={1080} />
